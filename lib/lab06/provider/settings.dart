@@ -12,7 +12,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     Settings settings = Provider.of<Settings>(context);
     return Scaffold(
-      appBar: AppBar(title: Text('Home Menu')),
+      appBar: AppBar(title: Text('Settings')),
       body: Center(
         child: Container(
           margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -21,7 +21,7 @@ class SettingsScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SizedBox(height: 20),
-              ToggleButton(
+              ToggleCheckmark(
                 annotation: "Dark Mode",
                 isToggled: settings.themeMode == ThemeMode.dark,
                 toggleFunction: (value) => {settings.toggleTheme(value)},
@@ -39,12 +39,12 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
-class ToggleButton extends StatefulWidget {
+class ToggleCheckmark extends StatefulWidget {
   final String annotation;
   final bool isToggled;
   final ValueChanged<bool> toggleFunction;
 
-  const ToggleButton({
+  const ToggleCheckmark({
     required this.annotation,
     super.key,
     required this.isToggled,
@@ -55,7 +55,7 @@ class ToggleButton extends StatefulWidget {
   _ToggleButtonExampleState createState() => _ToggleButtonExampleState();
 }
 
-class _ToggleButtonExampleState extends State<ToggleButton> {
+class _ToggleButtonExampleState extends State<ToggleCheckmark> {
   bool _isToggled = false;
 
   @override
@@ -65,7 +65,7 @@ class _ToggleButtonExampleState extends State<ToggleButton> {
   }
 
   @override
-  void didUpdateWidget(ToggleButton oldWidget) {
+  void didUpdateWidget(ToggleCheckmark oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.isToggled != widget.isToggled) {
       setState(() {
@@ -74,10 +74,10 @@ class _ToggleButtonExampleState extends State<ToggleButton> {
     }
   }
 
-  void _toggle() {
+  void toggle(bool? newValue) {
     setState(() {
-      _isToggled = !_isToggled;
-      widget.toggleFunction(_isToggled);
+      _isToggled = newValue ?? false;
+      widget.toggleFunction(newValue ?? false);
     });
   }
 
@@ -92,23 +92,11 @@ class _ToggleButtonExampleState extends State<ToggleButton> {
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
           ),
         ),
-        ElevatedButton.icon(
-          onPressed: _toggle,
-          icon: Icon(
-            _isToggled ? Icons.check_circle : Icons.cancel,
-            color: Colors.white,
-          ),
-          label: Text(
-            _isToggled ? 'ON' : 'OFF',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: _isToggled ? Colors.green : Colors.grey,
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-          ),
+        Checkbox(
+          value: _isToggled,
+          onChanged: toggle,
+          activeColor: Colors.green,
+          checkColor: Colors.white,
         ),
       ],
     );
