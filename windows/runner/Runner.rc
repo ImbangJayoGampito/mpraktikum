@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "mpraktikum6" "\0"
+            VALUE "FileDescription", "appmob" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "mpraktikum6" "\0"
+            VALUE "InternalName", "appmob" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2025 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "mpraktikum6.exe" "\0"
-            VALUE "ProductName", "mpraktikum6" "\0"
+            VALUE "OriginalFilename", "appmob.exe" "\0"
+            VALUE "ProductName", "appmob" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
